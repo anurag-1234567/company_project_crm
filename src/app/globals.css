@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode -- "paper" surface, ink text, signal-blue accent */
+    --background: 220 20% 97%;
+    --foreground: 215 28% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 12%;
+
+    --primary: 221 83% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 16% 92%;
+    --secondary-foreground: 215 28% 12%;
+
+    --muted: 220 16% 93%;
+    --muted-foreground: 217 12% 42%;
+
+    --accent: 220 16% 92%;
+    --accent-foreground: 215 28% 12%;
+
+    --destructive: 359 78% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 55% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 46%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 220 14% 88%;
+    --input: 220 14% 88%;
+    --ring: 221 83% 58%;
+
+    --radius: 0.6rem;
+  }
+
+  .dark {
+    /* Dark mode -- deep ink-blue surface, not pure black */
+    --background: 216 28% 7%;
+    --foreground: 210 20% 92%;
+
+    --card: 215 26% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 215 26% 10%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 221 83% 65%;
+    --primary-foreground: 216 28% 7%;
+
+    --secondary: 215 20% 15%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 215 20% 15%;
+    --muted-foreground: 217 12% 62%;
+
+    --accent: 215 20% 16%;
+    --accent-foreground: 210 20% 92%;
+
+    --destructive: 359 72% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 48% 46%;
+    --success-foreground: 216 28% 7%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 216 28% 7%;
+
+    --border: 215 20% 18%;
+    --input: 215 20% 18%;
+    --ring: 221 83% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  /* numeric data should line up -- tabular figures for counts, dates, phone */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
